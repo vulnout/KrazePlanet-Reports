@@ -8,7 +8,7 @@ Blind XSS - TrustDesk
 
 **Vulnerability Type:** Blind Cross-Site Scripting (Blind XSS) -> Admin Account Takeover
 
-A **Blind Cross-Site Scripting (XSS)** vulnerability exists across multiple input fields (**Report title**, **Reported URL**, **What happened?**, and **Evidence & context**) of the public issue reporting form (`https://trustdesk.pwnedbox.site`). While the `Your name` field is properly HTML-encoded, user-supplied input submitted in the report details is stored in the backend database and rendered unescaped inside the administrative case review page (`/admin/view.php?id=<ID>`).
+A **Blind Cross-Site Scripting (XSS)** vulnerability exists across multiple input fields (**Report title**, **Reported URL**, **What happened?**, and **Evidence & context**) of the public issue reporting form (`https://trustdesk.pwnedbox.site`). While the `Your name` field is properly HTML-encoded, user-supplied input submitted in the report details is stored in the backend database and rendered unescaped inside the administrative case review page.
 
 Because the `PHPSESSID` session cookie lacks the `HttpOnly` flag and the application fails to sanitize HTML tags or enforce a Content Security Policy, an unauthenticated attacker can inject an external script payload (`<sCRipT src=...>`) that executes automatically when a staff member or administrator reviews the case—exfiltrating the administrator's session cookie and enabling **full administrative account takeover**.
 
