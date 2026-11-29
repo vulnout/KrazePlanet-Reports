@@ -19,7 +19,7 @@ Because the `PHPSESSID` session cookie lacks the `HttpOnly` flag and the applica
 4. In an unauthenticated browser session, replace the `PHPSESSID` cookie value via DevTools (`Application -> Cookies`) with the captured admin `PHPSESSID` and navigate to to confirm full administrative access.
 
 ## POC (Proof of Concept)
-**1. Submit report form with payload in input fields**
+**1. Submit report form with payload in input fields on https://trustdesk.pwnedbox.site**
 
 <img width="1598" height="816" alt="image" src="https://github.com/user-attachments/assets/ad84ffe1-ba96-44cd-9f0d-3fb9102e3984" />
 
